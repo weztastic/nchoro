@@ -14,19 +14,34 @@ def _net(weights, rules):
     return NumpyNet(weights) if weights is not None else UniformNet(rules)
 
 
+def random_start(rules: Rules, rng) -> State:
+    """A round opening with a random split of houses (1..2n-1 for player 1), placed anywhere, random first player."""
+    n2 = 2 * rules.pits
+    h0 = int(rng.integers(1, n2))
+    start = int(rng.integers(n2))
+    owners = [1] * n2
+    for i in range(h0):
+        owners[(start + i) % n2] = 0
+    return State.initial(rules, first=int(rng.integers(2)), owners=owners)
+
+
 def selfplay_worker(task):
-    """Play games against itself. Returns (samples, game_stats)."""
-    weights, rules_d, games, sims, temp_moves, seed = task
+    """Play games against itself. Returns (samples, game_stats).
+
+    A fraction `uneven` of the games start from a random split of houses, as in later rounds of a match.
+    """
+    weights, rules_d, games, sims, temp_moves, seed = task[:6]
+    uneven = task[6] if len(task) > 6 else 0.0
     rules = Rules.from_dict(rules_d)
     rng = np.random.default_rng(seed)
     mcts = MCTS(_net(weights, rules), sims=sims, rng=rng)
     xs, pis, zs, stats = [], [], [], []
     for _ in range(games):
-        s = State.initial(rules)
+        s = random_start(rules, rng) if rng.random() < uneven else State.initial(rules)
         hist = []
         while not s.over:
             root = mcts.search(s, noise=True)
-            hist.append((encode(s), MCTS.visit_policy(root, rules.pits), s.to_move))
+            hist.append((encode(s, mcts.net.version), MCTS.visit_policy(root, mcts.net_policy_size), s.to_move))
             temp = 1.0 if s.move_count < temp_moves else 0.0
             s = play(s, mcts.choose(root, temp))
         for x, pi, player in hist:

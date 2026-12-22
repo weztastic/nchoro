@@ -37,6 +37,10 @@ class MCTS:
         self.frac = dirichlet_frac
         self.rng = rng or np.random.default_rng()
 
+    @property
+    def net_policy_size(self) -> int:
+        return self.net.n if hasattr(self.net, "n") else len(self.net.pb)
+
     def _evaluate(self, node: Node) -> float:
         """Expand `node`; return its value from the view of the player to move there."""
         s = node.state
@@ -44,7 +48,9 @@ class MCTS:
             node.terminal_value = result_for(s, s.to_move)
             return node.terminal_value
         moves = legal_moves(s)
-        logits, value = self.net(encode(s))
+        if self.net.version == 1 and any(o != i // s.rules.pits for i, o in enumerate(s.owners)):
+            raise ValueError("this model predates house ownership and can only play the first round")
+        logits, value = self.net(encode(s, self.net.version))
         lg = logits[moves]
         p = np.exp(lg - lg.max())
         p /= p.sum()

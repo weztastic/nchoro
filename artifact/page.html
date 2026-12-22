@@ -21,6 +21,8 @@
   --seed: #c8c7b3;           /* grey nicker seed */
   --seed-edge: #8d8b74;
   --on-wood: #f1e6d6;
+  --p-bottom: #3e52b8;       /* the player at the bottom (you); validated pair, light */
+  --p-top: #b8741a;          /* the player at the top (the AI) */
   --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
   --font-body: "Atkinson Hyperlegible", "Verdana", "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -32,6 +34,7 @@
     --ground: #121613; --surface: #1a1f1b; --ink: #e5e8e1; --muted: #9aa49c; --rule: #2c332e;
     --indigo: #8e9bf0; --indigo-ink: #10142c; --camwood: #ea8466; --good: #6cc489;
     --wood: #6a3d1f; --wood-deep: #3b200f; --pit: #1f1007; --pit-lit: #3d2210;
+    --p-bottom: #6f7fe0; --p-top: #c98a2e;
   }
 }
 :root[data-theme="dark"] {
@@ -39,6 +42,7 @@
   --ground: #121613; --surface: #1a1f1b; --ink: #e5e8e1; --muted: #9aa49c; --rule: #2c332e;
   --indigo: #8e9bf0; --indigo-ink: #10142c; --camwood: #ea8466; --good: #6cc489;
   --wood: #6a3d1f; --wood-deep: #3b200f; --pit: #1f1007; --pit-lit: #3d2210;
+  --p-bottom: #6f7fe0; --p-top: #c98a2e;
 }
 
 * { box-sizing: border-box; }
@@ -87,13 +91,22 @@ button:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
          gap: 2px; color: var(--on-wood); }
 .store .num { font: 600 2rem/1 var(--font-mono); font-variant-numeric: tabular-nums; }
 .store .lbl { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
-.store.hit { animation: hit .6s; }
+.store { border: 3px solid var(--own); }
+.store .houses { font: 600 12px/1 var(--font-mono); background: var(--own); color: #fff; padding: 4px 8px; border-radius: 999px; margin-top: 6px; }
+.store.hit { animation: hit .6s; box-shadow: inset 0 6px 14px rgba(0,0,0,.6), 0 0 0 5px var(--own); }
+/* ownership: a ring in the owner's colour round every house; dashed = won from the other row */
+.pit::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid var(--own);
+               pointer-events: none; }
+.pit.won::before { border-style: dashed; }
+.pit.changed::before { animation: changed 0.6s 3; border-width: 5px; inset: -6px; }
+@keyframes changed { 50% { transform: scale(1.12); } }
 .pit { position: relative; aspect-ratio: 1; border-radius: 50%; background: var(--pit); border: 0; padding: 0;
        box-shadow: inset 0 6px 12px rgba(0,0,0,.65); transition: background .12s, box-shadow .12s; cursor: default; }
 .pit .tag { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; align-items: center;
             white-space: nowrap; color: var(--on-wood); font: 500 11px/1 var(--font-mono); }
-.bottom .tag { top: calc(100% + 7px); }
-.top .tag { bottom: calc(100% + 7px); }
+.bottom .tag { top: calc(100% + 10px); }
+.top .tag { bottom: calc(100% + 10px); }
+.pit .tag em { font: 700 10px/1 var(--font-body); font-style: normal; background: var(--own); color: #fff; padding: 3px 6px; border-radius: 6px; }
 .pit .tag b { font: 600 13px/1 var(--font-mono); background: rgba(0,0,0,.4); padding: 3px 7px; border-radius: 8px; }
 .seed { position: absolute; width: 14%; height: 14%; border-radius: 50%; transform: translate(-50%, -50%);
         background: radial-gradient(circle at 34% 30%, rgba(255,255,255,.75), transparent 45%), var(--seed);
@@ -102,7 +115,13 @@ button:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
 .pit.legal:hover, .pit.legal:focus-visible { background: var(--pit-lit); outline: none; }
 .pit.from { box-shadow: inset 0 6px 12px rgba(0,0,0,.65), 0 0 0 3px #f2c14e; }
 .pit.drop { background: var(--pit-lit); }
-.pit.take { box-shadow: inset 0 6px 12px rgba(0,0,0,.65), 0 0 0 4px var(--camwood); animation: hit .6s; }
+.pit.take { box-shadow: inset 0 6px 12px rgba(0,0,0,.65), 0 0 0 6px var(--taker); animation: hit .6s; }
+.pit .badge { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; white-space: nowrap;
+              font: 700 13px/1 var(--font-body); color: #fff; background: var(--taker); padding: 6px 9px; border-radius: 999px;
+              box-shadow: 0 0 0 2px var(--on-wood), 0 3px 8px rgba(0,0,0,.4); animation: pop .35s; }
+.pit .badge.old { opacity: .85; animation: none; }
+@keyframes pop { from { transform: translate(-50%, -50%) scale(.3); } }
+.seed.fly { position: fixed; z-index: 20; pointer-events: none; }
 .pit .pref { position: absolute; left: 18%; right: 18%; height: 5px; border-radius: 3px; background: rgba(0,0,0,.45); overflow: hidden; }
 .bottom .pref { bottom: 9%; } .top .pref { top: 9%; }
 .pit .pref i { display: block; height: 100%; background: #f2c14e; }
@@ -125,7 +144,36 @@ input[type=range] { accent-color: var(--indigo); }
 .log { max-height: 250px; overflow-y: auto; font: 500 var(--step--1)/1.6 var(--font-mono); font-variant-numeric: tabular-nums;
        display: grid; align-content: start; }
 .log div { border-bottom: 1px dashed var(--rule); padding-block: 2px; }
-.log .cap { color: var(--camwood); font-weight: 600; }
+.log .cap { font-weight: 600; }
+.log .cap i, .legend i, .key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 4px 0 8px; vertical-align: -1px; }
+.log .round { color: var(--muted); font-weight: 600; border-bottom: 0; padding-top: 8px; }
+
+/* ---------- match strip and owners key */
+.match { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; font-size: var(--step--1); color: var(--muted); }
+.match b { color: var(--ink); font: 700 var(--step-1)/1 var(--font-display); }
+.key { display: inline-flex; align-items: center; gap: 2px; }
+.key .ring { width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--muted); display: inline-block; margin: 0 4px 0 6px; }
+.key .ring.dash { border-style: dashed; }
+
+/* ---------- houses chart */
+.chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; align-items: baseline; }
+.legend { display: flex; gap: 14px; font-size: var(--step--1); color: var(--ink); }
+.legend i { margin-left: 0; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: 230px; overflow: visible; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .grid.mid { stroke-dasharray: 4 4; stroke: var(--muted); opacity: .6; }
+.chart .axis { fill: var(--muted); font: 500 11px var(--font-mono); }
+.chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.chart .dot { stroke: var(--surface); stroke-width: 2; }
+.chart .end { fill: var(--ink); font: 700 12px var(--font-body); }
+.chart .cross { stroke: var(--muted); stroke-width: 1; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--ground); font-size: var(--step--1);
+       padding: 8px 10px; border-radius: 8px; line-height: 1.45; white-space: nowrap; transform: translate(-50%, -100%); }
+.tip i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+table.rounds { border-collapse: collapse; font: 500 var(--step--1)/1.4 var(--font-mono); width: 100%; margin-top: 8px; }
+table.rounds th, table.rounds td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--rule); }
+table.rounds th:first-child, table.rounds td:first-child { text-align: left; }
 .empty { color: var(--muted); font-size: var(--step--1); }
 
 /* ---------- testers' record */
@@ -156,7 +204,7 @@ details.rules ol { margin: 10px 0 0; padding-left: 1.3em; display: grid; gap: 6p
 details.rules li::marker { font-family: var(--font-mono); color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) {
-  .store.hit, .pit.take { animation: none; }
+  .store.hit, .pit.take, .pit.changed::before, .pit .badge { animation: none; }
   .meter .bar i { transition: none; }
 }
 </style>
@@ -164,10 +212,11 @@ details.rules li::marker { font-family: var(--font-mono); color: var(--muted); }
 <div class="wrap">
   <header>
     <h1>Nchoro <em>Amarachi style</em></h1>
-    <p class="lede">A relay-sowing mancala from Nigeria. Pick a pit on your side and sow its seeds anticlockwise.
-      If your last seed lands in a filled pit, pick those up and keep going. <b>Any pit that reaches exactly 4 is taken at once by its owner</b>,
-      except that a last seed making 4 is yours to take, on either side.
-      The game ends when 4 or fewer seeds are left.</p>
+    <p class="lede">A relay-sowing mancala from Nigeria, played in rounds. Pick one of your houses and sow its seeds anticlockwise.
+      If your last seed lands in a filled house, pick those up and keep going. <b>Any house that reaches exactly 4 is taken at once by its owner</b>,
+      except that a last seed making 4 is yours to take, wherever it lands.
+      When 4 seeds are left, whoever made the last capture takes them. Every 4 seeds you end a round with is a house for the next round;
+      the match ends when a player has no houses left.</p>
   </header>
 
   <div class="setup" role="group" aria-label="Game setup">
@@ -177,7 +226,7 @@ details.rules li::marker { font-family: var(--font-mono); color: var(--muted); }
         <button id="mode-watch" data-v="watch" aria-pressed="false">Watch AI vs AI</button>
       </div>
     </div>
-    <div class="field" id="first-field"><span>First move</span>
+    <div class="field" id="first-field"><span>First move (round 1)</span>
       <div class="seg" id="first">
         <button id="first-me" data-v="0" aria-pressed="true">You</button>
         <button id="first-ai" data-v="1" aria-pressed="false">AI</button>
@@ -191,8 +240,10 @@ details.rules li::marker { font-family: var(--font-mono); color: var(--muted); }
         <button id="level-full" data-v="full" aria-pressed="false">Full</button>
       </div>
     </div>
-    <button class="btn primary" id="new">New game</button>
+    <button class="btn primary" id="new">New match</button>
   </div>
+
+  <div class="match" id="match" aria-live="polite"></div>
 
   <section class="table" aria-label="Board">
     <div class="side-name" id="name-top"><span id="label-top">AI</span><span class="turn">to move</span></div>
@@ -205,16 +256,19 @@ details.rules li::marker { font-family: var(--font-mono); color: var(--muted); }
       <div class="status" id="status">Loading…</div>
       <div class="detail" id="detail"></div>
       <div class="controls">
+        <button class="btn primary" id="next-round" hidden>Next round</button>
         <button class="btn" id="play" hidden>Play</button>
         <button class="btn" id="step" hidden>Step</button>
         <button class="btn" id="skip" disabled>Skip animation</button>
         <label for="speed">Speed <input type="range" id="speed" min="0" max="100" value="55"></label>
       </div>
       <div class="meter">
-        <div class="ends"><span id="win-bottom">You –</span><span>AI's estimate</span><span id="win-top">AI –</span></div>
+        <div class="ends"><span id="win-bottom">You –</span><span>AI's estimate for this round</span><span id="win-top">AI –</span></div>
         <div class="bar"><i id="win-bar" style="width:50%"></i></div>
       </div>
-      <div class="detail">Yellow bars in the AI's pits show how much it considered each move. Easy only looks at what each move captures right now, so it shows just its choice and no win estimate.</div>
+      <div class="detail">The coloured ring round each house shows who owns it; a dashed ring is a house won from the other row.
+        When 4 seeds are taken, the house lights up in the colour of the player who takes them and the seeds fly to their store.
+        Yellow bars in the AI's houses show how much it considered each move. Easy only looks at what each move captures right now, so it shows just its choice and no win estimate.</div>
       <div class="share" id="share" hidden>
         <p>Testing the game? Send this record to whoever shared the page with you.</p>
         <div class="row">
@@ -231,32 +285,43 @@ details.rules li::marker { font-family: var(--font-mono); color: var(--muted); }
     </section>
   </div>
 
+  <section class="card" id="chart-card">
+    <div class="chart-head">
+      <h2>Houses per player, round by round</h2>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="chart" id="chart"></div>
+    <details><summary class="detail">Table view</summary><div id="chart-table"></div></details>
+  </section>
+
   <section class="card" id="record">
     <div class="record-head">
       <h2 id="record-title">Testers vs the AI</h2>
       <span class="saved" id="record-note">Connecting to the shared record…</span>
     </div>
     <div class="tally">
-      <div><b id="t-games">0</b><span>games finished</span></div>
+      <div><b id="t-games">0</b><span>rounds finished</span></div>
       <div><b id="t-wins">0</b><span id="t-wins-label">won by testers</span></div>
       <div><b id="t-draws">0</b><span>drawn</span></div>
       <div><b id="t-people">0</b><span id="t-people-label">testers</span></div>
     </div>
-    <div class="recent" id="recent"><div class="empty">No games recorded yet. Finish a game against the AI to add the first one.</div></div>
+    <div class="recent" id="recent"><div class="empty">No rounds recorded yet. Finish a round against the AI to add the first one.</div></div>
   </section>
 
   <details class="rules card">
     <summary>Full rules</summary>
     <ol>
-      <li>The board has 2 rows of 6 pits. Each player owns the row nearest them. Every pit starts with 4 seeds (48 in total).</li>
-      <li>On your turn, choose any non-empty pit on your side. Take all its seeds and sow them anticlockwise, one per pit.</li>
-      <li>On a full lap of 12 or more seeds, the pit you started from gets a seed too.</li>
-      <li>Whenever a seed you sow brings a pit to exactly 4, the owner of that pit takes the 4 seeds straight away, even if it's your opponent. Then you keep sowing.</li>
-      <li>The last seed is the exception. If it makes a pit exactly 4, on either side, you take them and your turn ends.</li>
-      <li>If the last seed lands in an empty pit, your turn ends. Otherwise pick up everything in that pit and keep sowing (a relay).</li>
-      <li>If the player whose turn it is has no seeds on their side, they pass and the other player plays again.</li>
-      <li>When 4 or fewer seeds are left after a turn, the game ends. Each player takes the seeds on their own side. Most seeds wins; 24–24 is a draw.</li>
-      <li>Computer safety limits: a relay that runs for 200 laps is stopped there, and a game ends after 300 moves.</li>
+      <li>The board has 2 rows of 6 houses with 4 seeds in each (48 in total). At the start of a match each player owns the row nearest them.</li>
+      <li>On your turn, choose any non-empty house you own, including houses you have won on the other row. Take all its seeds and sow them anticlockwise, one per house.</li>
+      <li>On a full lap of 12 or more seeds, the house you started from gets a seed too.</li>
+      <li>Whenever a seed you sow brings a house to exactly 4, the owner of that house takes the 4 seeds straight away, even if it's your opponent. Then you keep sowing.</li>
+      <li>The last seed is the exception. If it makes a house exactly 4, whoever owns it, you take them and your turn ends.</li>
+      <li>If the last seed lands in an empty house, your turn ends. Otherwise pick up everything in that house and keep sowing (a relay).</li>
+      <li>If the player whose turn it is has no seeds in their houses, they pass and the other player plays again.</li>
+      <li>Every capture is 4 seeds, so a round always comes down to 4 seeds left. Then the round ends and whoever made the last capture takes those 4 too.</li>
+      <li>For the next round, every 4 seeds you hold is one house. Houses you win are added just before your first house (top left as you look at the board), taken from the far end of your opponent's houses. A drawn round can still move a house: what counts is how many seeds each player ends with.</li>
+      <li>Players take turns to move first, round by round. The match ends when a player has no houses left.</li>
+      <li>Computer safety limits: a relay that runs for 200 laps is stopped there, and a round ends after 300 moves.</li>
     </ol>
   </details>
 </div>
@@ -277,10 +342,13 @@ const dec = b64 => { const s = atob(b64), u = new Uint8Array(s.length);
   for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Float32Array(u.buffer); };
 const layer = l => ({ in: l.in, out: l.out, w: dec(l.w), b: dec(l.b) });
 const rules = Nchoro.makeRules(MODEL.rules);
-const net = Nchoro.makeNet({ layers: MODEL.layers.map(layer), policy: layer(MODEL.policy), value: layer(MODEL.value) });
+const net = Nchoro.makeNet({ layers: MODEL.layers.map(layer), policy: layer(MODEL.policy), value: layer(MODEL.value), version: MODEL.version });
 const mcts = new Nchoro.MCTS(net);
-const N = rules.pits;
+const N = rules.pits, N2 = 2 * N;
 const letter = abs => "abcdef"[abs % N];
+const homeRow = pit => Math.floor(pit / N);
+const houseLetter = m => "abcdefghijkl"[m];          // move = house number from the mover's first house
+const reducedMotion = (() => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } })();
 
 // ---------------------------------------------------------------- settings
 const settings = { mode: "play", first: 0, level: "strong" };
@@ -293,15 +361,23 @@ for (const [group, key] of [["mode", "mode"], ["first", "first"], ["level", "lev
   });
 }
 const speedDelay = () => skip ? 0 : Math.round(650 * Math.pow(0.03, $("speed").value / 100));
-try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) $("speed").value = 85; } catch (e) {}
+if (reducedMotion) $("speed").value = 85;
 
 // ---------------------------------------------------------------- game state
+// S: the current round. game: the match (history holds one entry per round played).
 let S = null, game = null, busy = false, autoplay = false, skip = false;
-let shown = null, marks = {}, prefs = null;
+let shown = null, marks = {}, prefs = null, badges = {};
 
 // The viewer's side always sits at the bottom. In watch mode, AI 1 is at the bottom.
 const bottomSide = () => game.human === null ? 0 : game.human;
 const nameOf = p => game.human === null ? `AI ${p + 1}` : (p === game.human ? "You" : "AI");
+const seat = p => p === bottomSide() ? "bottom" : "top";
+const colour = p => `var(--p-${seat(p)})`;
+const takes = p => p === game.human ? "take" : "takes";
+const whose = p => p === game.human ? "your" : `${nameOf(p)}'s`;
+const housesOf = (owners, p) => owners.filter(o => o === p).length;
+const roundOver = () => S && S.winner !== null;
+const matchOver = () => game && game.matchWinner !== null && game.matchWinner !== undefined;
 
 function newGame() {
   if (busy) return;
@@ -309,21 +385,29 @@ function newGame() {
   const watch = settings.mode === "watch";
   game = { id: "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
            human: watch ? null : (settings.first === 0 ? 0 : 1), level: settings.level,
-           moves: [], startedAt: new Date().toISOString(), saved: false };
+           moves: [], startedAt: new Date().toISOString(), saved: false, history: [], matchWinner: null };
   S = Nchoro.initial(rules);
-  shown = { board: S.board.slice(), scores: S.scores.slice() };
-  marks = {}; prefs = null; autoplay = !watch; skip = false;
+  startRound();
+  marks = {}; prefs = null; badges = {}; autoplay = !watch; skip = false;
   $("share").hidden = true;
   $("log").innerHTML = '<div class="empty">Moves appear here as the game is played.</div>';
   setWin(null);
-  buildBoard(); render(); controls(); next();
+  buildBoard(); render(); drawChart(); controls(); next();
+}
+
+function startRound() {
+  game.moves = []; game.saved = false; game.roundStartedAt = new Date().toISOString();
+  game.history.push({ round: S.round, first: S.first, owners: S.owners.slice(),
+                      houses: [housesOf(S.owners, 0), housesOf(S.owners, 1)] });
+  shown = { board: S.board.slice(), scores: S.scores.slice(), owners: S.owners.slice() };
 }
 
 function buildBoard() {
   const b = $("board"), me = bottomSide(), them = 1 - me;
   b.innerHTML = "";
   const store = (p, col) => { const d = document.createElement("div"); d.className = "store"; d.id = "store" + p;
-    d.style.gridColumn = col; d.innerHTML = `<span class="num">0</span><span class="lbl"></span>`;
+    d.style.gridColumn = col; d.style.setProperty("--own", colour(p));
+    d.innerHTML = `<span class="num">0</span><span class="lbl"></span><span class="houses"></span>`;
     d.querySelector(".lbl").textContent = nameOf(p); return d; };
   b.appendChild(store(them, "1"));
   for (let k = 0; k < N; k++) b.appendChild(pitEl(them * N + (N - 1 - k), "top", 1, k + 2));
@@ -331,6 +415,11 @@ function buildBoard() {
   for (let k = 0; k < N; k++) b.appendChild(pitEl(me * N + k, "bottom", 2, k + 2));
   $("label-top").textContent = nameOf(them);
   $("label-bottom").textContent = nameOf(me);
+  $("legend").innerHTML = "";
+  for (const p of [me, them]) {
+    const s = document.createElement("span");
+    s.innerHTML = `<i style="background:${colour(p)}"></i>`; s.append(nameOf(p)); $("legend").appendChild(s);
+  }
 }
 
 function pitEl(abs, cls, row, col) {
@@ -347,40 +436,74 @@ const isHumanTurn = () => S && S.winner === null && game.human === S.toMove;
 
 function render() {
   const legal = isHumanTurn() && !busy ? Nchoro.legalMoves(S) : [];
-  for (let i = 0; i < 2 * N; i++) {
-    const el = $("pit" + i), c = shown.board[i], own = Math.floor(i / N);
-    let html = `<span class="tag">${letter(i)}<b>${c}</b></span>`;
+  const mine = Nchoro.houses(S, S.toMove);
+  const legalPits = new Set(legal.map(k => mine[k]));
+  for (let i = 0; i < N2; i++) {
+    const el = $("pit" + i), c = shown.board[i], own = shown.owners[i], won = own !== homeRow(i);
+    el.style.setProperty("--own", colour(own));
+    el.classList.toggle("won", won);
+    let html = `<span class="tag">${letter(i)}<b>${c}</b>${won ? `<em>${nameOf(own)}</em>` : ""}</span>`;
     for (let k = 0; k < Math.min(c, 44); k++) { const [x, y] = seedXY(k);
       html += `<span class="seed" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%"></span>`; }
-    if (prefs && own === prefs.player) html += `<span class="pref"><i style="width:${Math.round(100 * prefs.v[i % N])}%"></i></span>`;
+    if (prefs && prefs.pits[i] !== undefined) html += `<span class="pref"><i style="width:${Math.round(100 * prefs.pits[i])}%"></i></span>`;
+    const bd = badges[i];
+    if (bd) html += `<span class="badge${bd.old ? " old" : ""}" style="--taker:${colour(bd.player)}">+${bd.count} ${nameOf(bd.player)}</span>`;
     el.innerHTML = html;
-    el.classList.remove("legal", "from", "drop", "take");
+    el.classList.remove("legal", "from", "drop", "take", "changed");
     if (marks[i]) el.classList.add(marks[i]);
-    const isLegal = own === S.toMove && legal.includes(i % N);
+    if (marks[i] === "take" && bd) el.style.setProperty("--taker", colour(bd.player));
+    const isLegal = legalPits.has(i);
     if (isLegal) el.classList.add("legal");
     el.disabled = !isLegal;
-    el.setAttribute("aria-label", `pit ${letter(i)}, ${nameOf(own)}, ${c} seeds`);
+    el.setAttribute("aria-label", `house ${letter(i)} on ${whose(homeRow(i))} row, owned by ${nameOf(own)}${won ? " (won)" : ""}, ${c} seeds`
+      + (bd ? `, ${nameOf(bd.player)} took ${bd.count}` : ""));
   }
-  for (const p of [0, 1]) $("store" + p).querySelector(".num").textContent = shown.scores[p];
+  for (const p of [0, 1]) {
+    const st = $("store" + p), h = housesOf(shown.owners, p);
+    st.querySelector(".num").textContent = shown.scores[p];
+    st.querySelector(".houses").textContent = `${h} house${h === 1 ? "" : "s"}`;
+  }
   const me = bottomSide();
   $("name-bottom").classList.toggle("active", S.winner === null && S.toMove === me);
   $("name-top").classList.toggle("active", S.winner === null && S.toMove !== me);
+  matchStrip();
+}
+
+function matchStrip() {
+  const me = bottomSide(), h = [housesOf(S.owners, 0), housesOf(S.owners, 1)];
+  const box = $("match");
+  box.innerHTML = "";
+  const b = document.createElement("b"); b.textContent = `Round ${S.round}`; box.appendChild(b);
+  for (const p of [me, 1 - me]) {
+    const s = document.createElement("span"); s.className = "key";
+    s.innerHTML = `<i style="background:${colour(p)}"></i>`;
+    s.append(`${nameOf(p)}: ${h[p]} house${h[p] === 1 ? "" : "s"}`); box.appendChild(s);
+  }
+  const f = document.createElement("span"); f.textContent = `${nameOf(S.first)} moved first`; box.appendChild(f);
+  const k = document.createElement("span"); k.className = "key";
+  k.innerHTML = `<span class="ring"></span>own row <span class="ring dash"></span>won house`; box.appendChild(k);
 }
 
 function controls() {
   const watch = game && game.human === null;
+  const between = roundOver() && !matchOver();
   $("play").hidden = $("step").hidden = !watch;
   $("play").textContent = autoplay ? "Pause" : "Play";
-  $("play").disabled = !S || S.winner !== null;
-  $("step").disabled = !S || S.winner !== null || busy;
+  $("play").disabled = !S || matchOver();
+  $("step").disabled = !S || roundOver() || busy;
   $("skip").disabled = !busy;
+  $("next-round").hidden = !between;
+  $("next-round").disabled = busy;
 }
 
 async function next() {
   if (busy || !S) return;
   controls();
-  if (S.winner !== null) return finish();
-  if (isHumanTurn()) { $("status").textContent = "Your move. Choose a pit on your side."; render(); return; }
+  if (S.winner !== null) return finishRound();
+  if (isHumanTurn()) {
+    $("status").textContent = `Round ${S.round}: your move. Choose one of your houses (the ${seat(game.human) === "bottom" ? "blue" : "amber"} rings).`;
+    render(); return;
+  }
   if (game.human === null && !autoplay) { $("status").textContent = "Paused. Press Play or Step."; return; }
   await aiMove();
 }
@@ -399,7 +522,7 @@ async function easyMove() {
     if (net > bestNet) { bestNet = net; best = [m]; } else if (net === bestNet) best.push(m);
   }
   const move = best[Math.floor(Math.random() * best.length)];
-  const visits = new Array(N).fill(0); visits[move] = 1;
+  const visits = new Array(N2).fill(0); visits[move] = 1;
   await doMove(move, { visits, win: null });
 }
 
@@ -414,7 +537,7 @@ async function aiMove() {
     await frame();
   }
   const move = mcts.best(root);
-  const visits = new Array(N).fill(0);
+  const visits = new Array(N2).fill(0);
   for (const [m, ch] of root.children) visits[m] = ch.n;
   const total = visits.reduce((a, b) => a + b, 0) || 1;
   const win = (root.children.get(move).q() + 1) / 2;
@@ -422,9 +545,9 @@ async function aiMove() {
 }
 
 async function humanMove(abs) {
-  if (!isHumanTurn() || busy || Math.floor(abs / N) !== S.toMove) return;
-  const m = abs % N;
-  if (!Nchoro.legalMoves(S).includes(m)) return;
+  if (!isHumanTurn() || busy) return;
+  const m = Nchoro.houses(S, S.toMove).indexOf(abs);
+  if (m < 0 || !Nchoro.legalMoves(S).includes(m)) return;
   busy = true; prefs = null; controls();
   await doMove(m, null);
 }
@@ -434,85 +557,182 @@ async function doMove(move, info) {
   const after = Nchoro.play(S, move, trace);
   game.moves.push([mover, move]);
   if (info) {
-    prefs = { player: mover, v: info.visits };
+    const hs = Nchoro.houses(S, mover), pits = {};
+    hs.forEach((pit, k) => { pits[pit] = info.visits[k] || 0; });
+    prefs = { pits };
     if (info.win !== null) setWin(mover === bottomSide() ? info.win : 1 - info.win);
   }
   else prefs = null;
   await animate(before, mover, move, trace, after);
   S = after;
   busy = false; skip = false; controls(); render();
-  if (S.winner !== null) return finish();
+  if (S.winner !== null) return finishRound();
   if (game.human === null && autoplay) await sleep(Math.max(200, speedDelay() * 2));
   next();
 }
 
+// Seeds fly from a house to the store of whoever takes them.
+function fly(pit, player, count, dur) {
+  if (!dur || reducedMotion) return Promise.resolve();
+  const a = $("pit" + pit).getBoundingClientRect(), b = $("store" + player).getBoundingClientRect();
+  const size = a.width * 0.14, jobs = [];
+  for (let k = 0; k < Math.min(count, 8); k++) {
+    const [x, y] = seedXY(k), sx = a.left + a.width * x / 100, sy = a.top + a.height * y / 100;
+    const el = document.createElement("span"); el.className = "seed fly";
+    el.style.left = sx + "px"; el.style.top = sy + "px"; el.style.width = el.style.height = size + "px";
+    document.body.appendChild(el);
+    const dx = b.left + b.width / 2 - sx, dy = b.top + b.height / 2 - sy;
+    const anim = el.animate([{ transform: "translate(-50%, -50%)" },
+                             { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.8)` }],
+                            { duration: dur, delay: k * 45, easing: "cubic-bezier(.5,0,.3,1)", fill: "forwards" });
+    jobs.push(anim.finished.then(() => el.remove(), () => el.remove()));
+  }
+  return Promise.all(jobs);
+}
+
+// Why these 4 seeds go to this player, in words, so every capture can be checked against the rules.
+function captureReason(ev, mover, left) {
+  const owner = shown.owners[ev.pit], who = nameOf(ev.player), at = `${letter(ev.pit)} (${whose(owner)} house)`;
+  if (ev.why === "owner")
+    return `${at} reached exactly 4 during sowing, so its owner ${who === "You" ? "you take" : who + " takes"} the 4`
+      + (ev.player !== mover ? `, even though ${nameOf(mover)} ${mover === game.human ? "are" : "is"} sowing.` : ".");
+  if (ev.why === "last")
+    return `The last seed made ${at} exactly 4, so ${who === "You" ? "you take" : who + " takes"} it: a last-seed 4 goes to the player sowing`
+      + (owner !== ev.player ? `, whoever owns the house.` : ".");
+  if (ev.why === "leftover")
+    return `Only ${left} seeds are left, so the round ends. ${who} made the last capture and ${takes(ev.player)} the ${ev.count} in ${letter(ev.pit)}.`;
+  return `${who} ${takes(ev.player)} ${ev.count} from ${at}.`;
+}
+
 async function animate(before, mover, move, trace, after) {
-  shown = { board: before.board.slice(), scores: before.scores.slice() };
-  marks = {}; render();
-  const start = mover * N + move;
+  shown = { board: before.board.slice(), scores: before.scores.slice(), owners: before.owners.slice() };
+  marks = {}; badges = {}; render();
+  const start = Nchoro.houses(before, mover)[move];
   $("status").textContent = `${nameOf(mover)} ${game.human === mover ? "play" : "plays"} ${letter(start)}.`;
   await sleep(speedDelay() * 2);
   const fast = trace.length > 260;
   let hand = 0, laps = 0, cut = false, passed = null;
-  const took = [0, 0];
+  const took = [0, 0], caps = [];
   for (const ev of trace) {
     const d = fast ? Math.min(speedDelay(), 3500 / trace.length) : speedDelay();
     if (ev.type === "pickup") {
-      laps++; hand = ev.count; shown.board[ev.pit] = 0; marks = { [ev.pit]: "from" }; render();
-      $("detail").textContent = `Lap ${laps}: picked up ${ev.count} from ${letter(ev.pit)} on ${nameOf(Math.floor(ev.pit / N))}'s side.`;
+      laps++; hand = ev.count; shown.board[ev.pit] = 0;
+      for (const k in marks) if (marks[k] !== "take") delete marks[k];
+      marks[ev.pit] = "from"; render();
+      $("detail").textContent = `Lap ${laps}: picked up ${ev.count} from ${letter(ev.pit)} (${whose(shown.owners[ev.pit])} house).`;
       if (d) await sleep(d * 1.6);
     } else if (ev.type === "sow") {
       hand--; shown.board[ev.pit]++;
-      for (const k in marks) if (marks[k] === "drop") delete marks[k];
+      for (const k in marks) if (marks[k] === "drop" || marks[k] === "take") delete marks[k];
       marks[ev.pit] = "drop"; render();
       $("detail").textContent = `Lap ${laps}: ${hand} seed${hand === 1 ? "" : "s"} in hand.`;
       if (d) await sleep(d);
     } else if (ev.type === "capture") {
-      marks = { [ev.pit]: "take" }; render(); if (d) await sleep(d * 3);
+      // 1. light the house in the taker's colour with a "+4 name" badge and say why
+      for (const k in badges) badges[k].old = true;
+      for (const k in marks) if (marks[k] === "drop") delete marks[k];
+      badges[ev.pit] = { player: ev.player, count: ev.count };
+      marks[ev.pit] = "take"; render();
+      const left = shown.board.reduce((a, b) => a + b, 0);
+      $("detail").textContent = captureReason(ev, mover, left);
+      if (!skip) await sleep(Math.max(900, d * 4));
+      // 2. the seeds fly to the taker's store, which counts them in
+      await fly(ev.pit, ev.player, ev.count, skip ? 0 : 480);
       shown.board[ev.pit] = 0; shown.scores[ev.player] += ev.count; took[ev.player] += ev.count;
-      $("detail").textContent = `${nameOf(ev.player)} ${ev.player === game.human ? "take" : "takes"} 4 from ${letter(ev.pit)}.`;
+      caps.push(ev);
       const st = $("store" + ev.player); st.classList.remove("hit"); void st.offsetWidth; st.classList.add("hit");
-      render(); if (d) await sleep(d * 2);
+      render();
+      if (!skip) await sleep(Math.max(500, d * 2));
     } else if (ev.type === "lap_limit") cut = true;
     else if (ev.type === "pass") passed = ev.player;
   }
-  shown = { board: after.board.slice(), scores: after.scores.slice() };
+  shown = { board: after.board.slice(), scores: after.scores.slice(), owners: after.owners.slice() };
   marks = {};
+  for (const k in badges) badges[k].old = true;       // badges stay until the next move, to check
+  render();
   const bits = [];
   if (laps > 1) bits.push(`${laps} laps`);
   for (const p of [mover, 1 - mover])
     if (took[p]) bits.push(`${nameOf(p)} took ${took[p]}`);
   if (cut) bits.push("endless relay stopped at 200 laps");
   if (passed !== null) bits.push(`${nameOf(passed)} ${passed === game.human ? "have" : "has"} no seeds, so ${nameOf(mover)} ${mover === game.human ? "play" : "plays"} again`);
-  $("detail").textContent = bits.join(" · ");
-  log(mover, letter(start), laps, took, cut, passed, after.moveCount);
+  if (caps.length || bits.length) $("detail").textContent = bits.join(" · ");
+  log(mover, letter(start), laps, caps, cut, passed, after.moveCount);
   if (passed !== null && !skip) await sleep(Math.max(700, speedDelay() * 4));
 }
 
-function log(mover, l, laps, took, cut, passed, n) {   // took = seeds captured per player
+const WHY_SHORT = { owner: "owner's house", last: "last seed", leftover: "last 4 seeds", chain: "chain", sweep: "sweep" };
+
+function log(mover, l, laps, caps, cut, passed, n) {
   const box = $("log");
   if (box.querySelector(".empty")) box.innerHTML = "";
   const d = document.createElement("div");
   d.textContent = `${String(n).padStart(3, " ")}  ${nameOf(mover).padEnd(4, " ")} ${l}` + (laps > 1 ? `  ${laps} laps` : "");
-  for (const p of [mover, 1 - mover]) if (took[p]) {
+  for (const ev of caps) {
     const s = document.createElement("span"); s.className = "cap";
-    s.textContent = p === mover ? `  +${took[p]}` : `  ${nameOf(p)} +${took[p]}`; d.appendChild(s);
+    s.innerHTML = `<i style="background:${colour(ev.player)}"></i>`;
+    s.append(`${nameOf(ev.player)} +${ev.count} ${letter(ev.pit)} (${WHY_SHORT[ev.why] || ev.why})`);
+    d.appendChild(s);
   }
   if (cut) d.append("  relay stopped");
   if (passed !== null) d.append(`  ${nameOf(passed)} pass${passed === game.human ? "" : "es"}`);
   box.prepend(d);
 }
 
-function finish() {
-  const w = S.winner, me = bottomSide();
+function logRound(text) {
+  const box = $("log");
+  if (box.querySelector(".empty")) box.innerHTML = "";
+  const d = document.createElement("div"); d.className = "round"; d.textContent = text; box.prepend(d);
+}
+
+function finishRound() {
+  const w = S.winner, h = Nchoro.housesWon(S), entry = game.history[game.history.length - 1];
+  if (entry.scores) return;                         // already handled
+  entry.scores = S.scores.slice(); entry.winner = w; entry.after = h;
+  const mw = Nchoro.matchWinner(S);
+  game.matchWinner = mw;
+  const me = bottomSide(), sc = p => S.scores[p];
   let text;
-  if (w === -1) text = `Draw, ${S.scores[0]}–${S.scores[1]}.`;
-  else if (game.human === null) text = `AI ${w + 1} wins ${S.scores[w]}–${S.scores[1 - w]}.`;
-  else text = w === game.human ? `You win ${S.scores[w]}–${S.scores[1 - w]}.` : `The AI wins ${S.scores[w]}–${S.scores[1 - w]}.`;
+  if (w === -1) text = `Round ${S.round} drawn, ${sc(0)}–${sc(1)}.`;
+  else text = `Round ${S.round}: ${nameOf(w) === "You" ? "you win" : nameOf(w) + " wins"} ${sc(w)}–${sc(1 - w)}.`;
+  const gain = h[me] - entry.houses[me];
+  const change = gain === 0 ? "No houses change hands."
+    : `${nameOf(gain > 0 ? me : 1 - me)} ${gain > 0 ? (me === game.human ? "win" : "wins") : (1 - me === game.human ? "win" : "wins")} ${Math.abs(gain)} house${Math.abs(gain) === 1 ? "" : "s"}: ${nameOf(me)} ${h[me]}, ${nameOf(1 - me)} ${h[1 - me]}.`;
+  if (mw !== null) {
+    text += ` ${mw === game.human ? "You win the match" : `${nameOf(mw)} wins the match`} after ${S.round} round${S.round === 1 ? "" : "s"}.`;
+  }
   $("status").textContent = text;
-  $("detail").textContent = `${S.endReason[0].toUpperCase() + S.endReason.slice(1)}. Each player took the seeds on their side.`;
-  autoplay = false; controls(); render();
+  $("detail").textContent = `${S.endReason[0].toUpperCase() + S.endReason.slice(1)}. ${change}`
+    + (mw === null ? ` ${nameOf(1 - S.first)} ${1 - S.first === game.human ? "move" : "moves"} first next round.` : "");
+  logRound(`— round ${S.round}: ${sc(me)}–${sc(1 - me)} · houses ${h[me]}–${h[1 - me]} —`);
+  drawChart();
+  if (mw !== null) autoplay = false;
+  controls(); render();
   if (game.human !== null) { showShare(); saveGame("finished"); }
+  if (mw === null && game.human === null && autoplay) setTimeout(() => { if (autoplay && roundOver()) nextRound(); }, 2500);
+}
+
+// The board empties, houses that change hands flash in their new owner's colour, then every house is refilled.
+async function nextRound() {
+  if (busy || !roundOver() || matchOver()) return;
+  const nxt = Nchoro.nextRound(S);
+  busy = true; controls();
+  const old = S.owners;
+  S = nxt;
+  shown = { board: new Array(N2).fill(0), scores: [0, 0], owners: nxt.owners.slice() };
+  marks = {}; badges = {}; prefs = null;
+  for (let i = 0; i < N2; i++) if (old[i] !== nxt.owners[i]) marks[i] = "changed";
+  const moved = Object.keys(marks).length;
+  render();
+  $("status").textContent = `Round ${S.round}.`;
+  $("detail").textContent = moved ? `${moved} house${moved === 1 ? "" : "s"} change${moved === 1 ? "s" : ""} hands (flashing).` : "No houses change hands.";
+  if (!skip) await sleep(moved ? 2000 : 600);
+  marks = {};
+  startRound();
+  setWin(null);
+  $("share").hidden = true;
+  busy = false; skip = false; render(); controls();
+  next();
 }
 
 function setWin(pBottom) {
@@ -524,24 +744,95 @@ function setWin(pBottom) {
   $("win-top").textContent = `${nameOf(1 - me)} ${((1 - pBottom) * 100).toFixed(0)}%`;
 }
 
+// ---------------------------------------------------------------- houses chart
+// One point at the start, then one after every finished round. y: houses 0..12.
+function chartPoints() {
+  const h = game.history, pts = [{ x: 0, houses: h[0].houses, label: "Start" }];
+  h.forEach((e, i) => { if (e.after) pts.push({ x: i + 1, houses: e.after, label: `After round ${e.round}`, entry: e }); });
+  return pts;
+}
+
+function drawChart() {
+  const box = $("chart"), pts = chartPoints(), me = bottomSide(), order = [me, 1 - me];
+  const W = Math.max(300, box.clientWidth || 600), H = 230, L = 34, R = 74, T = 14, B = 30;
+  const maxX = Math.max(4, pts.length - 1);
+  const X = x => L + (W - L - R) * x / maxX, Y = v => T + (H - T - B) * (1 - v / N2);
+  const ns = "http://www.w3.org/2000/svg";
+  let g = "";
+  for (const v of [0, 3, 6, 9, 12]) {
+    g += `<line class="grid${v === 6 ? " mid" : ""}" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/>`;
+    g += `<text class="axis" x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+  }
+  for (let x = 0; x <= maxX; x++)
+    g += `<text class="axis" x="${X(x)}" y="${H - 8}" text-anchor="middle">${x === 0 ? "start" : "R" + x}</text>`;
+  for (const p of order) {
+    const d = pts.map((pt, i) => `${i ? "L" : "M"}${X(pt.x).toFixed(1)},${Y(pt.houses[p]).toFixed(1)}`).join("");
+    g += `<path class="line" d="${d}" style="stroke:${colour(p)}"/>`;
+    for (const pt of pts) g += `<circle class="dot" cx="${X(pt.x)}" cy="${Y(pt.houses[p])}" r="4.5" style="fill:${colour(p)}"/>`;
+  }
+  // direct labels at the line ends, pushed apart when the lines meet at 6-6
+  const last = pts[pts.length - 1];
+  let ly = order.map(p => Y(last.houses[p]) + 4);
+  if (Math.abs(ly[0] - ly[1]) < 16) { const mid = (ly[0] + ly[1]) / 2; ly = [mid + 9, mid - 9]; }
+  order.forEach((p, k) => { g += `<text class="end" x="${X(last.x) + 10}" y="${ly[k]}">${nameOf(p)} ${last.houses[p]}</text>`; });
+  g += `<line class="cross" id="cross" x1="0" x2="0" y1="${T}" y2="${H - B}" visibility="hidden"/>`;
+  g += `<rect id="hit" x="${L - 10}" y="0" width="${W - L - R + 20}" height="${H}" fill="transparent"/>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Houses per player after each round. ${
+    pts.map(pt => `${pt.label}: ${order.map(p => `${nameOf(p)} ${pt.houses[p]}`).join(", ")}`).join("; ")}">${g}</svg><div class="tip" id="tip" hidden></div>`;
+  if (pts.length === 1) {
+    const t = document.createElementNS(ns, "text");
+    t.setAttribute("class", "axis"); t.setAttribute("x", (L + W - R) / 2); t.setAttribute("y", Y(9));
+    t.setAttribute("text-anchor", "middle"); t.textContent = "Finish a round to see the houses move.";
+    box.querySelector("svg").appendChild(t);
+  }
+  const svg = box.querySelector("svg"), tip = $("tip"), cross = $("cross");
+  const show = clientX => {
+    const r = svg.getBoundingClientRect(), x = (clientX - r.left) * W / r.width;
+    const pt = pts.reduce((a, b) => Math.abs(X(b.x) - x) < Math.abs(X(a.x) - x) ? b : a);
+    cross.setAttribute("x1", X(pt.x)); cross.setAttribute("x2", X(pt.x)); cross.setAttribute("visibility", "visible");
+    let html = `<b>${pt.label}</b>`;
+    for (const p of order) html += `<br><i style="background:${colour(p)}"></i>${nameOf(p)}: ${pt.houses[p]} houses`;
+    if (pt.entry) { const e = pt.entry;
+      html += `<br>Round ${e.round}: ${e.scores[me]}–${e.scores[1 - me]}, ${e.winner === -1 ? "drawn" : nameOf(e.winner) + " won"}`; }
+    tip.innerHTML = html; tip.hidden = false;
+    tip.style.left = (X(pt.x) * r.width / W) + "px";
+    tip.style.top = (Math.min(...order.map(p => Y(pt.houses[p]))) * r.height / H - 10) + "px";
+  };
+  svg.addEventListener("pointermove", e => show(e.clientX));
+  svg.addEventListener("pointerdown", e => show(e.clientX));
+  svg.addEventListener("pointerleave", () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); });
+  // table view
+  let t = `<table class="rounds"><tr><th>Round</th><th>Moved first</th><th>Seeds ${nameOf(me)}–${nameOf(1 - me)}</th><th>Houses after: ${nameOf(me)}</th><th>${nameOf(1 - me)}</th></tr>`;
+  t += `<tr><td>start</td><td></td><td></td><td>${pts[0].houses[me]}</td><td>${pts[0].houses[1 - me]}</td></tr>`;
+  for (const e of game.history) if (e.after)
+    t += `<tr><td>${e.round}</td><td>${nameOf(e.first)}</td><td>${e.scores[me]}–${e.scores[1 - me]}</td><td>${e.after[me]}</td><td>${e.after[1 - me]}</td></tr>`;
+  $("chart-table").innerHTML = t + "</table>";
+}
+window.addEventListener("resize", () => { if (game) drawChart(); });
+
 // ---------------------------------------------------------------- shared test record (db)
 let db = null, user = null, myId = null, canSave = false;
 
+// One record per round. Moves are "player + house letter", the house counted from the mover's
+// first house (a = first); `owners` is the round's starting ownership (1 = player 1, 2 = player 2).
 function gameRecord(status) {
   const hs = game.human, result = S.winner === null ? null : S.winner === -1 ? "draw" : S.winner === hs ? "human" : "ai";
+  const entry = game.history[game.history.length - 1];
   return {
-    v: 1, status, humanSide: hs + 1, level: game.level, sims: LEVELS[game.level].sims,
-    model: MODEL.iteration, rulesId: MODEL.rules_id, startedAt: game.startedAt, finishedAt: new Date().toISOString(),
-    moves: game.moves.map(([p, m]) => `${p + 1}${letter(m)}`).join(" "), moveCount: game.moves.length,
+    v: 2, status, humanSide: hs + 1, level: game.level, sims: LEVELS[game.level].sims,
+    model: MODEL.iteration, rulesId: MODEL.rules_id, startedAt: game.roundStartedAt, finishedAt: new Date().toISOString(),
+    moves: game.moves.map(([p, m]) => `${p + 1}${houseLetter(m)}`).join(" "), moveCount: game.moves.length,
     scores: { human: S.scores[hs], ai: S.scores[1 - hs] }, result, endReason: S.endReason,
+    matchId: game.id, round: entry.round, first: entry.first + 1, owners: entry.owners.map(o => o + 1).join(""),
+    houses: { human: entry.houses[hs], ai: entry.houses[1 - hs] },
   };
 }
 
 function shareText(rec) {
   const outcome = rec.result === "human" ? "won" : rec.result === "ai" ? "lost" : "drew";
   return [
-    `${SITE.name}: game record`,
-    `I ${outcome} ${rec.scores.human}-${rec.scores.ai} against the ${LEVELS[rec.level].label} AI, moving ${rec.humanSide === 1 ? "first" : "second"}.`,
+    `${SITE.name}: round record`,
+    `Round ${rec.round}: I ${outcome} ${rec.scores.human}-${rec.scores.ai} against the ${LEVELS[rec.level].label} AI, starting with ${rec.houses.human} houses to ${rec.houses.ai}${rec.first === rec.humanSide ? " and moving first" : ""}.`,
     `${rec.moveCount} moves. ${rec.endReason[0].toUpperCase() + rec.endReason.slice(1)}.`,
     `Moves (player + pit): ${rec.moves}`,
     "NCHORO-RECORD " + JSON.stringify(rec),
@@ -571,7 +862,7 @@ async function saveGame(status) {
   game.saved = true;
   const doc = Object.assign(gameRecord(status), { player: myId });
   try {
-    await db.collection("games").doc(game.id).set(doc);
+    await db.collection("games").doc(`${game.id}-r${doc.round}`).set(doc);
     if (status === "finished") $("detail").textContent += " Saved to the testers' record.";
   } catch (e) {
     game.saved = false;
@@ -588,7 +879,7 @@ async function renderRecord(docs) {
   $("t-draws").textContent = done.filter(d => d.result === "draw").length;
   $("t-people").textContent = new Set(docs.map(d => d.player)).size;
   const box = $("recent");
-  if (!done.length) { box.innerHTML = '<div class="empty">No games recorded yet. Finish a game against the AI to add the first one.</div>'; return; }
+  if (!done.length) { box.innerHTML = '<div class="empty">No rounds recorded yet. Finish a round against the AI to add the first one.</div>'; return; }
   const recent = done.slice(0, 8);
   const people = user ? await user.profiles(recent.map(d => d.player)) : {};
   box.innerHTML = "";
@@ -597,7 +888,7 @@ async function renderRecord(docs) {
     const left = document.createElement("span");
     const who = document.createElement("span"); who.className = "who";
     who.textContent = (people[d.player] && people[d.player].name) || (d.player === myId ? "You" : "A tester");
-    left.append(who, ` vs ${LEVELS[d.level] ? LEVELS[d.level].label : d.level} AI · ${d.scores.human}–${d.scores.ai} · ${d.moveCount} moves`);
+    left.append(who, ` vs ${LEVELS[d.level] ? LEVELS[d.level].label : d.level} AI · ${d.round ? `round ${d.round} · ` : ""}${d.scores.human}–${d.scores.ai} · ${d.moveCount} moves`);
     const pill = document.createElement("span");
     pill.className = "pill " + (d.result === "human" ? "win" : d.result === "ai" ? "loss" : "draw");
     pill.textContent = d.result === "human" ? "won" : d.result === "ai" ? "lost" : "draw";
@@ -609,7 +900,8 @@ async function renderRecord(docs) {
 function sheetsSave(status, leaving) {
   if (!SITE.url || game.saved || game.human === null || !game.moves.length) return;
   game.saved = true;
-  const body = JSON.stringify(Object.assign(gameRecord(status), { gameId: game.id, page: "github" }));
+  const rec = gameRecord(status);
+  const body = JSON.stringify(Object.assign(rec, { gameId: `${game.id}-r${rec.round}`, page: "github" }));
   if (leaving) {                                   // page is closing: fire and forget
     navigator.sendBeacon(SITE.url, new Blob([body], { type: "text/plain" }));
     return;
@@ -632,11 +924,11 @@ async function loadSummary() {
     $("t-draws").textContent = sum.draws;
     $("t-people").textContent = sum.abandoned;
     const box = $("recent");
-    if (!sum.recent.length) { box.innerHTML = '<div class="empty">No games recorded yet. Finish a game against the AI to add the first one.</div>'; return; }
+    if (!sum.recent.length) { box.innerHTML = '<div class="empty">No rounds recorded yet. Finish a round against the AI to add the first one.</div>'; return; }
     box.innerHTML = "";
     for (const d of sum.recent) {
       const row = document.createElement("div"), left = document.createElement("span"), pill = document.createElement("span");
-      left.textContent = `A player, moving ${d.side === 1 ? "first" : "second"}, vs ${LEVELS[d.level] ? LEVELS[d.level].label : "the"} AI · ${d.human}–${d.ai} · ${d.moves} moves`;
+      left.textContent = `A player vs ${LEVELS[d.level] ? LEVELS[d.level].label : "the"} AI · ${d.round ? `round ${d.round} · ` : ""}${d.human}–${d.ai} · ${d.moves} moves`;
       pill.className = "pill " + (d.result === "human" ? "win" : d.result === "ai" ? "loss" : "draw");
       pill.textContent = d.result === "human" ? "won" : d.result === "ai" ? "lost" : "draw";
       row.append(left, pill); box.appendChild(row);
@@ -675,7 +967,9 @@ async function connectRecord() {
 // ---------------------------------------------------------------- wiring
 $("new").addEventListener("click", newGame);
 $("play").addEventListener("click", () => { autoplay = !autoplay; controls(); if (autoplay) next(); });
+$("play").addEventListener("click", () => { if (autoplay && roundOver()) nextRound(); });
 $("step").addEventListener("click", () => { if (!busy && S.winner === null) aiMove(); });
+$("next-round").addEventListener("click", nextRound);
 $("skip").addEventListener("click", () => { skip = true; });
 $("copy").addEventListener("click", copyRecord);
 

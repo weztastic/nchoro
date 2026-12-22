@@ -1,11 +1,11 @@
 # Nchoro Amarachi style — AlphaZero self-play
 
-A relay-sowing mancala (see `RULES.md`), an AlphaZero-style AI that learns it from the rules alone,
+A relay-sowing mancala played in rounds where houses change hands (see `RULES.md`), an AlphaZero-style AI that learns it from the rules alone,
 a browser UI to watch or play, and tools to measure game balance.
 
 Things still to confirm about the rules: `OPEN_QUESTIONS.md`.
 
-## Setup (already done)
+## Setup
 
     python3 -m venv .venv && .venv/bin/pip install torch numpy pytest
 

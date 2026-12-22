@@ -245,7 +245,7 @@ const $ = id => document.getElementById(id);
 const dec = b64 => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Float32Array(u.buffer); };
 const L = l => ({ in: l.in, out: l.out, w: dec(l.w), b: dec(l.b) });
 const rules = Nchoro.makeRules(MODEL.rules);
-const net = Nchoro.makeNet({ layers: MODEL.layers.map(L), policy: L(MODEL.policy), value: L(MODEL.value) });
+const net = Nchoro.makeNet({ layers: MODEL.layers.map(L), policy: L(MODEL.policy), value: L(MODEL.value), version: MODEL.version });
 const mcts = new Nchoro.MCTS(net);
 const N = rules.pits, LET = "abcdef";
 const pct = x => Math.round(100 * x) + "%";
@@ -275,7 +275,7 @@ function setPosition(p) {
 }
 
 function analyse(think) {
-  const out = net(Nchoro.encode(S));
+  const out = net(Nchoro.encode(S, net.version));
   const legal = Nchoro.legalMoves(S);
   let mx = -Infinity; for (const m of legal) mx = Math.max(mx, out.logits[m]);
   const ex = legal.map(m => Math.exp(out.logits[m] - mx)), sum = ex.reduce((a, b) => a + b, 0);
@@ -388,7 +388,7 @@ async function animate(before, tr, mover, m) {
 
 // ---------------------------------------------------------------- step 1
 function renderEncoding() {
-  const x = Nchoro.encode(S), box = $("enc"), me = S.toMove;
+  const x = Nchoro.encode(S, net.version), box = $("enc"), me = S.toMove;
   let h = `<span></span>`;
   for (let c = 0; c < 16; c++) h += `<span class="h">${c === 15 ? "15+" : c}</span>`;
   h += `<span class="h">amount</span>`;
@@ -399,8 +399,8 @@ function renderEncoding() {
     h += `<span class="amt" style="width:${Math.min(100, x[2 * N * 16 + k] * 100 / 1.5).toFixed(0)}%"></span>`;
   }
   box.innerHTML = h;
-  const t = 2 * N * 17;
-  $("enc-note").textContent = `${who(me)}'s view. The last three numbers: your captured ${S.scores[me]} (${x[t].toFixed(2)}), their captured ${S.scores[1 - me]} (${x[t + 1].toFixed(2)}), move ${S.moveCount} of 300 (${x[t + 2].toFixed(2)}). That makes ${x.length} numbers.`;
+  const t = x.length - 3;
+  $("enc-note").textContent = `${who(me)}'s view.${net.version > 1 ? " Each house also gets one more number: 1 if it belongs to the player to move (houses can change hands between rounds)." : ""} The last three numbers: your captured ${S.scores[me]} (${x[t].toFixed(2)}), their captured ${S.scores[1 - me]} (${x[t + 1].toFixed(2)}), move ${S.moveCount} of 300 (${x[t + 2].toFixed(2)}). That makes ${x.length} numbers.`;
 }
 
 // ---------------------------------------------------------------- step 2

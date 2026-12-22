@@ -1,5 +1,8 @@
 # Nchoro Amarachi style: strategy guide
 
+> **Out of date:** written for the single-game rules (leftover seeds to each side, no rounds or changing houses).
+> The counting and gifting advice should still hold; the player-1/player-2 numbers need redoing with the new model.
+
 Based on 300 games the published AI (iteration 60) played against itself under the current rules
 (instant capture by the owner, the last seed's 4 goes to the mover, no skip, game ends at 4 or fewer seeds).
 Results: 101 player-1 wins, 131 player-2 wins, 68 draws. At about 9,700 real decisions, the move the AI chose

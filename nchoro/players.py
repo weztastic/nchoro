@@ -72,8 +72,7 @@ class AlphaZeroPlayer:
     def choose(self, state: State):
         root = self.mcts.search(state)
         move = self.mcts.choose(root, temperature=0.0)
-        n = state.rules.pits
-        visits = [0] * n
+        visits = [0] * self.mcts.net_policy_size
         for m, c in root.children.items():
             visits[m] = c.n
         best = root.children[move]

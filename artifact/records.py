@@ -25,9 +25,12 @@ RULES_FILE = os.path.join(os.path.dirname(HERE), "models", "nchoro", "rules.json
 
 
 def replay(rec, rules):
-    s = State.initial(rules)
+    """Records from v2 on are one round each: moves name the house counted from the mover's first house,
+    and `owners` / `first` give the round's starting position."""
+    owners = [int(c) - 1 for c in rec["owners"]] if rec.get("owners") else None
+    s = State.initial(rules, first=int(rec.get("first") or 1) - 1, owners=owners)
     for tok in rec["moves"].split():
-        player, pit = int(tok[0]) - 1, "abcdef".index(tok[1])
+        player, pit = int(tok[0]) - 1, "abcdefghijkl".index(tok[1])
         if s.over or s.to_move != player or pit not in legal_moves(s):
             return f"illegal move {tok}"
         s = play(s, pit)
@@ -51,7 +54,9 @@ def main():
             rec = {"status": row["status"], "result": row["result"], "humanSide": int(row["human_side"] or 0),
                    "level": row["level"], "rulesId": row["rules_id"], "moves": row["moves"],
                    "moveCount": int(row["move_count"] or 0), "startedAt": row["started_at"] or row["received_at"],
-                   "scores": {"human": int(row["human_score"] or 0), "ai": int(row["ai_score"] or 0)}}
+                   "scores": {"human": int(row["human_score"] or 0), "ai": int(row["ai_score"] or 0)},
+                   "owners": row.get("owners") or "", "first": int(row.get("first") or 1),
+                   "round": int(row.get("round") or 1)}
             key = (rec["startedAt"], rec["moves"])
             if key not in seen:
                 seen.add(key)
@@ -85,12 +90,12 @@ def main():
         else:
             good.append(r)
 
-    print(f"\n{len(good)} verified finished game(s) under the current rules ({current}); {abandoned} abandoned")
+    print(f"\n{len(good)} verified finished round(s) under the current rules ({current}); {abandoned} abandoned")
     if not good:
         return
     by = collections.defaultdict(lambda: collections.Counter())
     for r in good:
-        by[(r["level"], "first" if r["humanSide"] == 1 else "second")][r["result"]] += 1
+        by[(r["level"], "first" if int(r.get("first") or 1) == r["humanSide"] else "second")][r["result"]] += 1
     print(f"\n{'AI strength':<12}{'human moved':<13}{'won':>5}{'drew':>6}{'lost':>6}")
     for (level, side), c in sorted(by.items()):
         print(f"{level:<12}{side:<13}{c['human']:>5}{c['draw']:>6}{c['ai']:>6}")

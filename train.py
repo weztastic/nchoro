@@ -33,6 +33,8 @@ def main():
     p.add_argument("--games", type=int, default=192, help="self-play games per iteration")
     p.add_argument("--sims", type=int, default=100, help="MCTS simulations per move in self-play")
     p.add_argument("--temp-moves", type=int, default=20, help="explore (sample moves) for the first N moves")
+    p.add_argument("--uneven", type=float, default=0.5,
+                   help="share of self-play games that start from a random split of houses (later rounds)")
     p.add_argument("--window", type=int, default=6, help="train on the last N iterations of games")
     p.add_argument("--epochs", type=float, default=2.0, help="passes over the newest games per iteration")
     p.add_argument("--batch", type=int, default=512)
@@ -90,7 +92,7 @@ def main():
 
             # ---- self-play
             per = [a.games // a.workers + (1 if i < a.games % a.workers else 0) for i in range(a.workers)]
-            tasks = [(weights, rules.to_dict(), g, a.sims, a.temp_moves, int(rng.integers(1 << 31)))
+            tasks = [(weights, rules.to_dict(), g, a.sims, a.temp_moves, int(rng.integers(1 << 31)), a.uneven)
                      for g in per if g]
             results = pool.map(selfplay_worker, tasks)
             xs = np.concatenate([r[0][0] for r in results])

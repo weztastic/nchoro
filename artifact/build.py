@@ -38,6 +38,7 @@ def export_weights(checkpoint: str) -> dict:
         "rules": rules.to_dict(),
         "rules_id": rules_id(rules),
         "iteration": meta.get("iteration"),
+        "version": w["_version"],
         "layers": [_layer(w[f"body.{i}.weight"], w[f"body.{i}.bias"]) for i in range(0, 2 * w["_depth"], 2)],
         "policy": _layer(w["policy.weight"], w["policy.bias"]),
         "value": _layer(w["value.weight"], w["value.bias"]),

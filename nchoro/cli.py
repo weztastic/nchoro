@@ -13,6 +13,8 @@ def add_rules_args(p):
     g.add_argument("--chain", action="store_true", help="also capture preceding pits holding a capture count")
     g.add_argument("--feeding", action="store_true", help="must feed an opponent whose row is empty")
     g.add_argument("--end-at", type=int, default=4, help="game ends with this many seeds or fewer left")
+    g.add_argument("--leftover", choices=["last_capture", "sides"], default="last_capture",
+                   help="who gets the seeds left when the round ends: the last capturer, or each house's owner")
     g.add_argument("--max-laps", type=int, default=200)
     g.add_argument("--max-moves", type=int, default=300)
 
@@ -21,4 +23,5 @@ def rules_from_args(a) -> Rules:
     return Rules(pits=a.pits, seeds=a.seeds, sowing=a.sowing,
                  capture_counts=tuple(int(c) for c in a.capture.split(",")),
                  capture_side=a.capture_side, capture_chain=a.chain, feeding=a.feeding, end_at=a.end_at,
+                 leftover=a.leftover,
                  max_laps=a.max_laps, max_moves=a.max_moves)

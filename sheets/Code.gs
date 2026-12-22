@@ -10,7 +10,7 @@
 const SHEET = "games";
 const COLS = ["received_at", "status", "result", "human_side", "level", "sims", "model", "rules_id",
               "move_count", "human_score", "ai_score", "end_reason", "moves", "started_at", "finished_at",
-              "game_id", "page", "v"];
+              "game_id", "page", "v", "match_id", "round", "first", "owners", "human_houses", "ai_houses"];
 const STATUSES = ["finished", "abandoned"];
 const RESULTS = ["human", "ai", "draw", ""];
 const LEVELS = ["easy", "gentle", "strong", "full"];
@@ -22,6 +22,8 @@ function sheet_() {
     sh = ss.insertSheet(SHEET);
     sh.appendRow(COLS);
     sh.setFrozenRows(1);
+  } else if (sh.getLastColumn() < COLS.length) {          // sheet made by an older version: add the new headers
+    sh.getRange(1, 1, 1, COLS.length).setValues([COLS]);
   }
   return sh;
 }
@@ -47,7 +49,8 @@ function doPost(e) {
     const r = JSON.parse(e.postData.contents);
     const moves = String(r.moves || "");
     if (STATUSES.indexOf(r.status) < 0 || LEVELS.indexOf(r.level) < 0 || RESULTS.indexOf(r.result || "") < 0 ||
-        moves.length > 3000 || !/^([12][a-f])( [12][a-f])*$/.test(moves)) {
+        moves.length > 3000 || !/^([12][a-k])( [12][a-k])*$/.test(moves) ||
+        (r.owners !== undefined && !/^[12]{12}$/.test(String(r.owners)))) {
       return out_({ ok: false, error: "not a valid game record" });
     }
     const id = text_(r.gameId, 40);
@@ -63,6 +66,8 @@ function doPost(e) {
         num_(r.scores && r.scores.human, 0, 48), num_(r.scores && r.scores.ai, 0, 48),
         text_(r.endReason, 80), moves, text_(r.startedAt, 30), text_(r.finishedAt, 30), id,
         text_(r.page, 20), num_(r.v, 0, 100),
+        text_(r.matchId, 40), num_(r.round, 1, 1000), num_(r.first, 1, 2), text_(r.owners, 12),
+        num_(r.houses && r.houses.human, 0, 12), num_(r.houses && r.houses.ai, 0, 12),
       ]);
     } finally {
       lock.releaseLock();
@@ -81,7 +86,7 @@ function doGet() {
   const finished = rows.filter(r => r[col("status")] === "finished" && r[col("result")]);
   const recent = finished.slice(-8).reverse().map(r => ({
     level: r[col("level")], result: r[col("result")], human: r[col("human_score")], ai: r[col("ai_score")],
-    moves: r[col("move_count")], side: r[col("human_side")],
+    moves: r[col("move_count")], side: r[col("human_side")], round: col("round") >= 0 ? r[col("round")] : "",
   }));
   return out_({
     games: finished.length,

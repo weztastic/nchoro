@@ -13,5 +13,6 @@
   "feeding": false,
   "end_at": 4,
   "max_laps": 200,
-  "max_moves": 300
+  "max_moves": 300,
+  "leftover": "last_capture"
 }

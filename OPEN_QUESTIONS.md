@@ -2,8 +2,11 @@
 
 Rules that are provisional until confirmed. Current behaviour in brackets.
 
-1. ~~When does the game end?~~ **Answered:** when 4 or fewer seeds are left at the end of a turn;
-   each player takes their own side. A player with an empty side passes and the other plays again.
+1. ~~When does the game end?~~ **Answered:** a round ends when 4 seeds are left; whoever made the
+   last capture takes them. Houses carry over between rounds (seeds ÷ 4), won houses are added upstream,
+   the starting player alternates, and the match ends when a player has no houses.
+   (Playing on to zero doesn't work: with 4 seeds left, no capture is possible in practice. In 400 test
+   rounds none ever finished.)
 
 2. **Feeding:** must you give seeds to an opponent whose side is empty, if you can? [No.]
 
