@@ -77,6 +77,9 @@ def main():
         page = page.replace("/*__ENGINE__*/", engine)
         page = page.replace("/*__WEIGHTS__*/null", json.dumps(weights, separators=(",", ":")))
         page = page.replace("/*__LOG__*/null", json.dumps(log, separators=(",", ":")))
+        if target == "docs/index.html":
+            page = page.replace("<!--__STRATEGY_LINK__-->", '<p class="card" style="padding:14px 18px">'
+                                '<a href="strategy.html">Strategy tips from 100,000 games against the AI</a></p>')
         if target.startswith("docs/"):          # standalone page: needs its own document wrapper
             page = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
                     '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'

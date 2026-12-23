@@ -1,0 +1,1509 @@
+{
+ "ai": "models/strong/latest.pt",
+ "sims": 200,
+ "games_per_rule": 3100,
+ "rules": [
+  {
+   "rule": "net+hoard",
+   "text": "Best net capture; then keep seeds on your side",
+   "counting": true,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.2797,
+    "loss": 0.7203,
+    "score": 0.1398,
+    "margin": -7.69,
+    "margin_se": 0.1,
+    "houses": -0.96
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -11.85,
+    "margin_se": 0.1,
+    "houses": -1.48
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.5594,
+    "loss": 0.4406,
+    "score": 0.2797,
+    "margin": -3.53,
+    "margin_se": 0.1,
+    "houses": -0.44
+   }
+  },
+  {
+   "rule": "careful+starve",
+   "text": "Careful; then starve your opponent",
+   "counting": true,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.5,
+    "loss": 0.5,
+    "score": 0.25,
+    "margin": -8,
+    "margin_se": 0.14,
+    "houses": -1.0
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -16,
+    "margin_se": 0.0,
+    "houses": -2.0
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 1.0,
+    "loss": 0.0,
+    "score": 0.5,
+    "margin": 0,
+    "margin_se": 0.0,
+    "houses": 0.0
+   }
+  },
+  {
+   "rule": "careful+small",
+   "text": "Careful; then your smallest house",
+   "counting": true,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.2571,
+    "loss": 0.7429,
+    "score": 0.1285,
+    "margin": -8.73,
+    "margin_se": 0.11,
+    "houses": -1.09
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -12.46,
+    "margin_se": 0.11,
+    "houses": -1.56
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.5142,
+    "loss": 0.4858,
+    "score": 0.2571,
+    "margin": -5.0,
+    "margin_se": 0.15,
+    "houses": -0.62
+   }
+  },
+  {
+   "rule": "net+starve",
+   "text": "Best net capture; then starve your opponent",
+   "counting": true,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.2839,
+    "loss": 0.7161,
+    "score": 0.1419,
+    "margin": -9.73,
+    "margin_se": 0.12,
+    "houses": -1.22
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -16,
+    "margin_se": 0.0,
+    "houses": -2.0
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.5677,
+    "loss": 0.4323,
+    "score": 0.2839,
+    "margin": -3.46,
+    "margin_se": 0.1,
+    "houses": -0.43
+   }
+  },
+  {
+   "rule": "careful",
+   "text": "Best net capture after the opponent's best reply",
+   "counting": true,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.2216,
+    "loss": 0.7784,
+    "score": 0.1108,
+    "margin": -9.85,
+    "margin_se": 0.13,
+    "houses": -1.23
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -14.73,
+    "margin_se": 0.13,
+    "houses": -1.84
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.4432,
+    "loss": 0.5568,
+    "score": 0.2216,
+    "margin": -4.96,
+    "margin_se": 0.12,
+    "houses": -0.62
+   }
+  },
+  {
+   "rule": "net+relay",
+   "text": "Best net capture; then the longest relay",
+   "counting": true,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.271,
+    "loss": 0.729,
+    "score": 0.1355,
+    "margin": -10.2,
+    "margin_se": 0.14,
+    "houses": -1.27
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -15.8,
+    "margin_se": 0.12,
+    "houses": -1.97
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.5419,
+    "loss": 0.4581,
+    "score": 0.271,
+    "margin": -4.6,
+    "margin_se": 0.14,
+    "houses": -0.57
+   }
+  },
+  {
+   "rule": "net+traps",
+   "text": "Best net capture; then keep 3s on your side",
+   "counting": true,
+   "all": {
+    "games": 3100,
+    "win": 0.001,
+    "draw": 0.2506,
+    "loss": 0.7484,
+    "score": 0.1263,
+    "margin": -10.4,
+    "margin_se": 0.14,
+    "houses": -1.3
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -16.85,
+    "margin_se": 0.13,
+    "houses": -2.11
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0019,
+    "draw": 0.5013,
+    "loss": 0.4968,
+    "score": 0.2526,
+    "margin": -3.96,
+    "margin_se": 0.1,
+    "houses": -0.49
+   }
+  },
+  {
+   "rule": "net+big",
+   "text": "Best net capture; then your biggest house",
+   "counting": true,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.2435,
+    "loss": 0.7565,
+    "score": 0.1218,
+    "margin": -10.72,
+    "margin_se": 0.13,
+    "houses": -1.34
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -15.24,
+    "margin_se": 0.13,
+    "houses": -1.91
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.4871,
+    "loss": 0.5129,
+    "score": 0.2435,
+    "margin": -6.2,
+    "margin_se": 0.17,
+    "houses": -0.77
+   }
+  },
+  {
+   "rule": "net",
+   "text": "Biggest capture minus what you hand over",
+   "counting": true,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.1794,
+    "loss": 0.8206,
+    "score": 0.0897,
+    "margin": -11.26,
+    "margin_se": 0.13,
+    "houses": -1.41
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -16.36,
+    "margin_se": 0.14,
+    "houses": -2.05
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.3587,
+    "loss": 0.6413,
+    "score": 0.1794,
+    "margin": -6.16,
+    "margin_se": 0.13,
+    "houses": -0.77
+   }
+  },
+  {
+   "rule": "net+keep-3s",
+   "text": "Best net capture; then don't play a 3",
+   "counting": true,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.1768,
+    "loss": 0.8232,
+    "score": 0.0884,
+    "margin": -11.29,
+    "margin_se": 0.13,
+    "houses": -1.41
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -16.32,
+    "margin_se": 0.13,
+    "houses": -2.04
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.3535,
+    "loss": 0.6465,
+    "score": 0.1768,
+    "margin": -6.26,
+    "margin_se": 0.14,
+    "houses": -0.78
+   }
+  },
+  {
+   "rule": "net+small",
+   "text": "Best net capture; then your smallest house",
+   "counting": true,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.159,
+    "loss": 0.841,
+    "score": 0.0795,
+    "margin": -11.55,
+    "margin_se": 0.13,
+    "houses": -1.44
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -17.51,
+    "margin_se": 0.12,
+    "houses": -2.19
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.3181,
+    "loss": 0.6819,
+    "score": 0.159,
+    "margin": -5.59,
+    "margin_se": 0.1,
+    "houses": -0.7
+   }
+  },
+  {
+   "rule": "extra+net+small",
+   "text": "Take an extra turn if you can; then best net; then smallest",
+   "counting": true,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.1597,
+    "loss": 0.8403,
+    "score": 0.0798,
+    "margin": -11.75,
+    "margin_se": 0.14,
+    "houses": -1.47
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -17.79,
+    "margin_se": 0.12,
+    "houses": -2.22
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.3194,
+    "loss": 0.6806,
+    "score": 0.1597,
+    "margin": -5.71,
+    "margin_se": 0.11,
+    "houses": -0.71
+   }
+  },
+  {
+   "rule": "first-house",
+   "text": "Play the first house you own (leftmost on your row)",
+   "counting": false,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -12,
+    "margin_se": 0.07,
+    "houses": -1.5
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -8,
+    "margin_se": 0.0,
+    "houses": -1.0
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -16,
+    "margin_se": 0.0,
+    "houses": -2.0
+   }
+  },
+  {
+   "rule": "starve",
+   "text": "Leave your opponent as few seeds as possible",
+   "counting": true,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -12.27,
+    "margin_se": 0.09,
+    "houses": -1.53
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -8,
+    "margin_se": 0.0,
+    "houses": -1.0
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -16.54,
+    "margin_se": 0.11,
+    "houses": -2.07
+   }
+  },
+  {
+   "rule": "greedy",
+   "text": "Take the biggest capture for yourself",
+   "counting": true,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.0445,
+    "loss": 0.9555,
+    "score": 0.0223,
+    "margin": -13.17,
+    "margin_se": 0.12,
+    "houses": -1.65
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -15.52,
+    "margin_se": 0.16,
+    "houses": -1.94
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.089,
+    "loss": 0.911,
+    "score": 0.0445,
+    "margin": -10.82,
+    "margin_se": 0.15,
+    "houses": -1.35
+   }
+  },
+  {
+   "rule": "long-relay",
+   "text": "Make the longest relay",
+   "counting": true,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -15.06,
+    "margin_se": 0.14,
+    "houses": -1.88
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -20.79,
+    "margin_se": 0.18,
+    "houses": -2.6
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -9.34,
+    "margin_se": 0.08,
+    "houses": -1.17
+   }
+  },
+  {
+   "rule": "keep-3s+big",
+   "text": "Never play a 3; otherwise your biggest house",
+   "counting": false,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.0729,
+    "loss": 0.9271,
+    "score": 0.0365,
+    "margin": -15.31,
+    "margin_se": 0.15,
+    "houses": -1.91
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -19.48,
+    "margin_se": 0.18,
+    "houses": -2.43
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.1458,
+    "loss": 0.8542,
+    "score": 0.0729,
+    "margin": -11.13,
+    "margin_se": 0.19,
+    "houses": -1.39
+   }
+  },
+  {
+   "rule": "keep-3s",
+   "text": "Never play a house holding exactly 3",
+   "counting": false,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.0319,
+    "loss": 0.9681,
+    "score": 0.016,
+    "margin": -16.22,
+    "margin_se": 0.15,
+    "houses": -2.03
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -19.46,
+    "margin_se": 0.19,
+    "houses": -2.43
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0639,
+    "loss": 0.9361,
+    "score": 0.0319,
+    "margin": -12.97,
+    "margin_se": 0.19,
+    "houses": -1.62
+   }
+  },
+  {
+   "rule": "traps",
+   "text": "Leave as many 3s on your side as possible",
+   "counting": true,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -16.83,
+    "margin_se": 0.15,
+    "houses": -2.1
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -19.66,
+    "margin_se": 0.2,
+    "houses": -2.46
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -13.99,
+    "margin_se": 0.2,
+    "houses": -1.75
+   }
+  },
+  {
+   "rule": "small",
+   "text": "Play your house with the fewest seeds",
+   "counting": false,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.0265,
+    "loss": 0.9735,
+    "score": 0.0132,
+    "margin": -17.09,
+    "margin_se": 0.14,
+    "houses": -2.14
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -20.09,
+    "margin_se": 0.19,
+    "houses": -2.51
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0529,
+    "loss": 0.9471,
+    "score": 0.0265,
+    "margin": -14.1,
+    "margin_se": 0.17,
+    "houses": -1.76
+   }
+  },
+  {
+   "rule": "keep-3s+small",
+   "text": "Never play a 3; otherwise your smallest house",
+   "counting": false,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.02,
+    "loss": 0.98,
+    "score": 0.01,
+    "margin": -17.26,
+    "margin_se": 0.14,
+    "houses": -2.16
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -19.91,
+    "margin_se": 0.2,
+    "houses": -2.49
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.04,
+    "loss": 0.96,
+    "score": 0.02,
+    "margin": -14.61,
+    "margin_se": 0.17,
+    "houses": -1.83
+   }
+  },
+  {
+   "rule": "no-gifts",
+   "text": "Never hand your opponent a 4",
+   "counting": true,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.0355,
+    "loss": 0.9645,
+    "score": 0.0177,
+    "margin": -18.17,
+    "margin_se": 0.14,
+    "houses": -2.27
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -21.86,
+    "margin_se": 0.17,
+    "houses": -2.73
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.071,
+    "loss": 0.929,
+    "score": 0.0355,
+    "margin": -14.47,
+    "margin_se": 0.19,
+    "houses": -1.81
+   }
+  },
+  {
+   "rule": "extra-turn",
+   "text": "Empty your opponent's side so you move again",
+   "counting": true,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.0148,
+    "loss": 0.9852,
+    "score": 0.0074,
+    "margin": -18.43,
+    "margin_se": 0.15,
+    "houses": -2.3
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -21.64,
+    "margin_se": 0.19,
+    "houses": -2.7
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0297,
+    "loss": 0.9703,
+    "score": 0.0148,
+    "margin": -15.22,
+    "margin_se": 0.2,
+    "houses": -1.9
+   }
+  },
+  {
+   "rule": "inner",
+   "text": "Never play your two end houses if you can help it",
+   "counting": false,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.039,
+    "loss": 0.961,
+    "score": 0.0195,
+    "margin": -18.63,
+    "margin_se": 0.16,
+    "houses": -2.33
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -23.87,
+    "margin_se": 0.17,
+    "houses": -2.98
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0781,
+    "loss": 0.9219,
+    "score": 0.039,
+    "margin": -13.4,
+    "margin_se": 0.2,
+    "houses": -1.67
+   }
+  },
+  {
+   "rule": "random",
+   "text": "Any move at random",
+   "counting": false,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.0187,
+    "loss": 0.9813,
+    "score": 0.0094,
+    "margin": -18.71,
+    "margin_se": 0.15,
+    "houses": -2.34
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -21.78,
+    "margin_se": 0.19,
+    "houses": -2.72
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0374,
+    "loss": 0.9626,
+    "score": 0.0187,
+    "margin": -15.64,
+    "margin_se": 0.2,
+    "houses": -1.95
+   }
+  },
+  {
+   "rule": "outer",
+   "text": "Prefer your two end houses",
+   "counting": false,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -19.78,
+    "margin_se": 0.12,
+    "houses": -2.47
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -20.83,
+    "margin_se": 0.18,
+    "houses": -2.6
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -18.74,
+    "margin_se": 0.14,
+    "houses": -2.34
+   }
+  },
+  {
+   "rule": "big",
+   "text": "Play your house with the most seeds",
+   "counting": false,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.0558,
+    "loss": 0.9442,
+    "score": 0.0279,
+    "margin": -19.98,
+    "margin_se": 0.16,
+    "houses": -2.5
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -23.28,
+    "margin_se": 0.21,
+    "houses": -2.91
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.1116,
+    "loss": 0.8884,
+    "score": 0.0558,
+    "margin": -16.69,
+    "margin_se": 0.22,
+    "houses": -2.09
+   }
+  },
+  {
+   "rule": "hoard",
+   "text": "Keep as many seeds on your side as possible",
+   "counting": true,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -23.92,
+    "margin_se": 0.21,
+    "houses": -2.99
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -33.48,
+    "margin_se": 0.13,
+    "houses": -4.19
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -14.36,
+    "margin_se": 0.18,
+    "houses": -1.8
+   }
+  },
+  {
+   "rule": "last-house",
+   "text": "Play the last house you own (rightmost on your row)",
+   "counting": false,
+   "all": {
+    "games": 3100,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -28,
+    "margin_se": 0.07,
+    "houses": -3.5
+   },
+   "first": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -24,
+    "margin_se": 0.0,
+    "houses": -3.0
+   },
+   "second": {
+    "games": 1550,
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "score": 0.0,
+    "margin": -32,
+    "margin_se": 0.0,
+    "houses": -4.0
+   }
+  }
+ ],
+ "ai_preferences": {
+  "plays the smallest house": {
+   "all": {
+    "situations": 574156,
+    "ai_rate": 0.272,
+    "random_rate": 0.617,
+    "lift": 0.44
+   },
+   "p1": {
+    "situations": 289007,
+    "ai_rate": 0.283,
+    "random_rate": 0.614,
+    "lift": 0.46
+   },
+   "p2": {
+    "situations": 285149,
+    "ai_rate": 0.262,
+    "random_rate": 0.62,
+    "lift": 0.42
+   }
+  },
+  "plays the biggest house": {
+   "all": {
+    "situations": 574156,
+    "ai_rate": 0.683,
+    "random_rate": 0.337,
+    "lift": 2.03
+   },
+   "p1": {
+    "situations": 289007,
+    "ai_rate": 0.678,
+    "random_rate": 0.337,
+    "lift": 2.01
+   },
+   "p2": {
+    "situations": 285149,
+    "ai_rate": 0.688,
+    "random_rate": 0.337,
+    "lift": 2.04
+   }
+  },
+  "plays a 1-seed house": {
+   "all": {
+    "situations": 561454,
+    "ai_rate": 0.271,
+    "random_rate": 0.62,
+    "lift": 0.44
+   },
+   "p1": {
+    "situations": 281956,
+    "ai_rate": 0.282,
+    "random_rate": 0.617,
+    "lift": 0.46
+   },
+   "p2": {
+    "situations": 279498,
+    "ai_rate": 0.259,
+    "random_rate": 0.622,
+    "lift": 0.42
+   }
+  },
+  "plays a 2-seed house": {
+   "all": {
+    "situations": 503695,
+    "ai_rate": 0.739,
+    "random_rate": 0.344,
+    "lift": 2.15
+   },
+   "p1": {
+    "situations": 255861,
+    "ai_rate": 0.716,
+    "random_rate": 0.344,
+    "lift": 2.08
+   },
+   "p2": {
+    "situations": 247834,
+    "ai_rate": 0.764,
+    "random_rate": 0.344,
+    "lift": 2.22
+   }
+  },
+  "plays a 3-seed house": {
+   "all": {
+    "situations": 105784,
+    "ai_rate": 0.287,
+    "random_rate": 0.317,
+    "lift": 0.9
+   },
+   "p1": {
+    "situations": 53952,
+    "ai_rate": 0.263,
+    "random_rate": 0.31,
+    "lift": 0.85
+   },
+   "p2": {
+    "situations": 51832,
+    "ai_rate": 0.311,
+    "random_rate": 0.325,
+    "lift": 0.96
+   }
+  },
+  "plays 12+ seeds (a full lap)": {
+   "all": {
+    "situations": 22531,
+    "ai_rate": 0.168,
+    "random_rate": 0.281,
+    "lift": 0.6
+   },
+   "p1": {
+    "situations": 7559,
+    "ai_rate": 0.214,
+    "random_rate": 0.299,
+    "lift": 0.71
+   },
+   "p2": {
+    "situations": 14972,
+    "ai_rate": 0.144,
+    "random_rate": 0.271,
+    "lift": 0.53
+   }
+  },
+  "plays its first (leftmost) house": {
+   "all": {
+    "situations": 334315,
+    "ai_rate": 0.171,
+    "random_rate": 0.297,
+    "lift": 0.58
+   },
+   "p1": {
+    "situations": 138127,
+    "ai_rate": 0.23,
+    "random_rate": 0.288,
+    "lift": 0.8
+   },
+   "p2": {
+    "situations": 196188,
+    "ai_rate": 0.13,
+    "random_rate": 0.303,
+    "lift": 0.43
+   }
+  },
+  "plays its last (rightmost) house": {
+   "all": {
+    "situations": 394187,
+    "ai_rate": 0.124,
+    "random_rate": 0.296,
+    "lift": 0.42
+   },
+   "p1": {
+    "situations": 226882,
+    "ai_rate": 0.114,
+    "random_rate": 0.302,
+    "lift": 0.38
+   },
+   "p2": {
+    "situations": 167305,
+    "ai_rate": 0.137,
+    "random_rate": 0.288,
+    "lift": 0.48
+   }
+  },
+  "plays an end house": {
+   "all": {
+    "situations": 597002,
+    "ai_rate": 0.175,
+    "random_rate": 0.359,
+    "lift": 0.49
+   },
+   "p1": {
+    "situations": 298657,
+    "ai_rate": 0.189,
+    "random_rate": 0.359,
+    "lift": 0.53
+   },
+   "p2": {
+    "situations": 298345,
+    "ai_rate": 0.16,
+    "random_rate": 0.358,
+    "lift": 0.45
+   }
+  },
+  "captures something": {
+   "all": {
+    "situations": 112322,
+    "ai_rate": 0.456,
+    "random_rate": 0.436,
+    "lift": 1.05
+   },
+   "p1": {
+    "situations": 55986,
+    "ai_rate": 0.434,
+    "random_rate": 0.439,
+    "lift": 0.99
+   },
+   "p2": {
+    "situations": 56336,
+    "ai_rate": 0.479,
+    "random_rate": 0.433,
+    "lift": 1.11
+   }
+  },
+  "takes the biggest capture": {
+   "all": {
+    "situations": 114191,
+    "ai_rate": 0.407,
+    "random_rate": 0.392,
+    "lift": 1.04
+   },
+   "p1": {
+    "situations": 56901,
+    "ai_rate": 0.394,
+    "random_rate": 0.391,
+    "lift": 1.01
+   },
+   "p2": {
+    "situations": 57290,
+    "ai_rate": 0.42,
+    "random_rate": 0.393,
+    "lift": 1.07
+   }
+  },
+  "takes the best net capture": {
+   "all": {
+    "situations": 122662,
+    "ai_rate": 0.45,
+    "random_rate": 0.413,
+    "lift": 1.09
+   },
+   "p1": {
+    "situations": 60226,
+    "ai_rate": 0.424,
+    "random_rate": 0.408,
+    "lift": 1.04
+   },
+   "p2": {
+    "situations": 62436,
+    "ai_rate": 0.476,
+    "random_rate": 0.418,
+    "lift": 1.14
+   }
+  },
+  "hands the opponent a 4": {
+   "all": {
+    "situations": 54724,
+    "ai_rate": 0.327,
+    "random_rate": 0.403,
+    "lift": 0.81
+   },
+   "p1": {
+    "situations": 24033,
+    "ai_rate": 0.389,
+    "random_rate": 0.432,
+    "lift": 0.9
+   },
+   "p2": {
+    "situations": 30691,
+    "ai_rate": 0.279,
+    "random_rate": 0.381,
+    "lift": 0.73
+   }
+  },
+  "relays 3+ laps": {
+   "all": {
+    "situations": 506191,
+    "ai_rate": 0.741,
+    "random_rate": 0.36,
+    "lift": 2.06
+   },
+   "p1": {
+    "situations": 255208,
+    "ai_rate": 0.732,
+    "random_rate": 0.365,
+    "lift": 2.0
+   },
+   "p2": {
+    "situations": 250983,
+    "ai_rate": 0.75,
+    "random_rate": 0.355,
+    "lift": 2.11
+   }
+  },
+  "makes the longest relay": {
+   "all": {
+    "situations": 596339,
+    "ai_rate": 0.646,
+    "random_rate": 0.339,
+    "lift": 1.91
+   },
+   "p1": {
+    "situations": 299913,
+    "ai_rate": 0.636,
+    "random_rate": 0.34,
+    "lift": 1.87
+   },
+   "p2": {
+    "situations": 296426,
+    "ai_rate": 0.655,
+    "random_rate": 0.338,
+    "lift": 1.94
+   }
+  },
+  "gets an extra turn": {
+   "all": {
+    "situations": 921,
+    "ai_rate": 0.691,
+    "random_rate": 0.217,
+    "lift": 3.18
+   },
+   "p1": {
+    "situations": 285,
+    "ai_rate": 0.0,
+    "random_rate": 0.2,
+    "lift": 0.0
+   },
+   "p2": {
+    "situations": 636,
+    "ai_rate": 1.0,
+    "random_rate": 0.225,
+    "lift": 4.44
+   }
+  },
+  "leaves the opponent fewest seeds": {
+   "all": {
+    "situations": 464962,
+    "ai_rate": 0.767,
+    "random_rate": 0.521,
+    "lift": 1.47
+   },
+   "p1": {
+    "situations": 262949,
+    "ai_rate": 0.78,
+    "random_rate": 0.536,
+    "lift": 1.46
+   },
+   "p2": {
+    "situations": 202013,
+    "ai_rate": 0.75,
+    "random_rate": 0.501,
+    "lift": 1.5
+   }
+  },
+  "keeps most seeds on its side": {
+   "all": {
+    "situations": 466436,
+    "ai_rate": 0.759,
+    "random_rate": 0.512,
+    "lift": 1.48
+   },
+   "p1": {
+    "situations": 263489,
+    "ai_rate": 0.788,
+    "random_rate": 0.526,
+    "lift": 1.5
+   },
+   "p2": {
+    "situations": 202947,
+    "ai_rate": 0.722,
+    "random_rate": 0.494,
+    "lift": 1.46
+   }
+  },
+  "leaves most 3s on its side": {
+   "all": {
+    "situations": 158974,
+    "ai_rate": 0.459,
+    "random_rate": 0.419,
+    "lift": 1.1
+   },
+   "p1": {
+    "situations": 81452,
+    "ai_rate": 0.49,
+    "random_rate": 0.427,
+    "lift": 1.15
+   },
+   "p2": {
+    "situations": 77522,
+    "ai_rate": 0.426,
+    "random_rate": 0.409,
+    "lift": 1.04
+   }
+  },
+  "leaves the opponent a capture": {
+   "all": {
+    "situations": 117305,
+    "ai_rate": 0.389,
+    "random_rate": 0.513,
+    "lift": 0.76
+   },
+   "p1": {
+    "situations": 59301,
+    "ai_rate": 0.429,
+    "random_rate": 0.526,
+    "lift": 0.82
+   },
+   "p2": {
+    "situations": 58004,
+    "ai_rate": 0.348,
+    "random_rate": 0.499,
+    "lift": 0.7
+   }
+  },
+  "leaves the smallest opponent threat": {
+   "all": {
+    "situations": 141515,
+    "ai_rate": 0.639,
+    "random_rate": 0.501,
+    "lift": 1.28
+   },
+   "p1": {
+    "situations": 71439,
+    "ai_rate": 0.608,
+    "random_rate": 0.484,
+    "lift": 1.26
+   },
+   "p2": {
+    "situations": 70076,
+    "ai_rate": 0.671,
+    "random_rate": 0.519,
+    "lift": 1.29
+   }
+  }
+ },
+ "ai_seed_sizes": {
+  "1": {
+   "offered": 1430643,
+   "picked": 227789,
+   "pick_rate": 0.159
+  },
+  "8+": {
+   "offered": 75664,
+   "picked": 18153,
+   "pick_rate": 0.24
+  },
+  "2": {
+   "offered": 583196,
+   "picked": 376338,
+   "pick_rate": 0.645
+  },
+  "7": {
+   "offered": 2898,
+   "picked": 1289,
+   "pick_rate": 0.445
+  },
+  "3": {
+   "offered": 120932,
+   "picked": 30659,
+   "pick_rate": 0.254
+  },
+  "6": {
+   "offered": 638,
+   "picked": 0,
+   "pick_rate": 0.0
+  }
+ },
+ "ai_positions": [
+  {
+   "house": "a",
+   "offered": 334315,
+   "pick_rate": 0.171
+  },
+  {
+   "house": "b",
+   "offered": 368657,
+   "pick_rate": 0.248
+  },
+  {
+   "house": "c",
+   "offered": 369566,
+   "pick_rate": 0.232
+  },
+  {
+   "house": "d",
+   "offered": 365056,
+   "pick_rate": 0.538
+  },
+  {
+   "house": "e",
+   "offered": 382190,
+   "pick_rate": 0.457
+  },
+  {
+   "house": "f",
+   "offered": 394187,
+   "pick_rate": 0.124
+  }
+ ],
+ "ai_decisions": 654228
+}

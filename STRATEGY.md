@@ -1,7 +1,8 @@
 # Nchoro Amarachi style: strategy guide
 
-> **Out of date:** written for the single-game rules (leftover seeds to each side, no rounds or changing houses).
-> The counting and gifting advice should still hold; the player-1/player-2 numbers need redoing with the new model.
+> **Superseded:** written for the single-game rules. The current guide, for the rules with rounds and changing houses,
+> is `docs/strategy.html` (online next to the game). It comes from 100,000 games made by `strategy.py`:
+> 29 rule-of-thumb players against the AI at iteration 265, plus 10,100 AI-vs-AI games. Raw results are in `analysis/`.
 
 Based on 300 games the published AI (iteration 60) played against itself under the current rules
 (instant capture by the owner, the last seed's 4 goes to the mover, no skip, game ends at 4 or fewer seeds).
