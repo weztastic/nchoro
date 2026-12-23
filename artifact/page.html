@@ -132,8 +132,8 @@ button:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
 @media (max-width: 760px) { .lower { grid-template-columns: 1fr; } }
 .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 18px; padding: 18px; display: grid; gap: 12px; align-content: start; }
 h2 { margin: 0; font: 700 var(--step-1)/1.2 var(--font-display); }
-.status { font: 700 var(--step-1)/1.35 var(--font-display); min-height: 1.35em; }
-.detail { color: var(--muted); min-height: 1.5em; font-size: var(--step--1); }
+.status { font: 700 var(--step-1)/1.35 var(--font-display); min-height: 2.7em; margin-top: 12px; }
+.detail { color: var(--muted); min-height: 3em; font-size: var(--step--1); }
 .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .controls label { display: flex; gap: 8px; align-items: center; font-size: var(--step--1); color: var(--muted); }
 input[type=range] { accent-color: var(--indigo); }
@@ -253,8 +253,6 @@ details.rules li::marker { font-family: var(--font-mono); color: var(--muted); }
 
   <div class="lower">
     <section class="card" aria-live="polite">
-      <div class="status" id="status">Loading…</div>
-      <div class="detail" id="detail"></div>
       <div class="controls">
         <button class="btn primary" id="next-round" hidden>Next round</button>
         <button class="btn" id="play" hidden>Play</button>
@@ -262,6 +260,8 @@ details.rules li::marker { font-family: var(--font-mono); color: var(--muted); }
         <button class="btn" id="skip" disabled>Skip animation</button>
         <label for="speed">Speed <input type="range" id="speed" min="0" max="100" value="55"></label>
       </div>
+      <div class="status" id="status">Loading…</div>
+      <div class="detail" id="detail"></div>
       <div class="meter">
         <div class="ends"><span id="win-bottom">You –</span><span>AI's estimate for this round</span><span id="win-top">AI –</span></div>
         <div class="bar"><i id="win-bar" style="width:50%"></i></div>
